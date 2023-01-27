@@ -381,7 +381,7 @@ impl<'sess, 'ctx: 'sess> Session<'ctx> {
                 config::SourceFile::File(ref path) => (path as &Path).into(),
                 config::SourceFile::Group(ref group) => self
                     .load_sources(
-                        group.as_ref(),
+                        group,
                         None,
                         dependencies.clone(),
                         dependency_export_includes.clone(),

@@ -161,7 +161,7 @@ pub enum SourceFile {
     /// A file.
     File(PathBuf),
     /// A subgroup.
-    Group(Box<Sources>),
+    Group(Sources),
 }
 
 impl fmt::Debug for SourceFile {
@@ -177,7 +177,7 @@ impl PrefixPaths for SourceFile {
     fn prefix_paths(self, prefix: &Path) -> Self {
         match self {
             SourceFile::File(path) => SourceFile::File(path.prefix_paths(prefix)),
-            SourceFile::Group(group) => SourceFile::Group(Box::new(group.prefix_paths(prefix))),
+            SourceFile::Group(group) => SourceFile::Group(group.prefix_paths(prefix)),
         }
     }
 }
@@ -566,7 +566,7 @@ impl Validate for PartialSourceFile {
     fn validate(self) -> Result<SourceFile> {
         match self {
             PartialSourceFile::File(path) => Ok(SourceFile::File(path)),
-            PartialSourceFile::Group(srcs) => Ok(SourceFile::Group(Box::new(srcs.validate()?))),
+            PartialSourceFile::Group(srcs) => Ok(SourceFile::Group(srcs.validate()?)),
         }
     }
 }
